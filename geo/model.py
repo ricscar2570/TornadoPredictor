@@ -78,10 +78,10 @@ def fit(labels):
         prob = estimator.predict_proba(x[val])[:, 1]
         contenders.append((brier_score_loss(y[val], prob), strength, estimator))
     _, best, classifier = min(contenders, key=lambda a: a[:2])
-    model = {"features": FEATURES, "weights": classifier.coef_[0].tolist(),
-             "intercept": float(classifier.intercept_[0]), "C": best, "monthly": means}
+    model = {"features": FEATURES, "weights": classifier.coef_[0].round(8).tolist(),
+             "intercept": round(float(classifier.intercept_[0]), 8), "C": best, "monthly": means}
     p = predict(model, x)
-    np.testing.assert_allclose(p, classifier.predict_proba(x)[:, 1], atol=1e-12, rtol=0)
+    np.testing.assert_allclose(p, classifier.predict_proba(x)[:, 1], atol=2e-8, rtol=0)
     report = {}
     for name, mask in masks.items():
         report[name] = dict(rows=int(mask.sum()), positives=int(y[mask].sum()),
