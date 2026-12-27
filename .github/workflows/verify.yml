@@ -1,0 +1,65 @@
+name: Geospatial verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  AWS_EC2_METADATA_DISABLED: "true"
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/requirements.txt
+      - run: |
+          coverage run --source=geo -m pytest -q
+          coverage run --append --source=geo -m geo replay
+          python -m tests.check_version
+          coverage run --append --source=geo -m geo.benchmark --rounds 10
+          coverage report -m --fail-under=95
+      - run: python -m geo.benchmark
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r geo/requirements.txt playwright==1.55.0
+          python -m geo replay
+          python -m tests.check_version
+          python tests/check_map.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: historical-atlas
+          include-hidden-files: true
+          path: |
+            .local/map.html
+            .local/atlas.png
+  noaa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r geo/requirements.txt pandas==2.2.3
+          python -m geo verify
+          python -m tests.check_version
+          python -m tests.check_reference

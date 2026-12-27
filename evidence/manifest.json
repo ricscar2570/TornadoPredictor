@@ -1,0 +1,68 @@
+{
+  "sources": "f4756b42e3386dfabe975acc38b3eb84366ce19cf09998c7ec526e7f6f8c7fbc",
+  "region": "b3e7564bf9390508b30793da78d4ad597ef32d74fcbe151ca5d94822982ac397",
+  "labels": "bb159d3a2030bd8fa2d86ae767ce3901bbe1b2aaa243942429f3fde530bbc27a",
+  "annual": {
+    "2015": {
+      "input": 57907,
+      "accepted": 1127,
+      "other": 56587,
+      "outside": 193
+    },
+    "2016": {
+      "input": 56005,
+      "accepted": 903,
+      "other": 54924,
+      "outside": 178
+    },
+    "2017": {
+      "input": 57041,
+      "other": 55378,
+      "outside": 246,
+      "accepted": 1417
+    },
+    "2018": {
+      "input": 62699,
+      "other": 61443,
+      "accepted": 928,
+      "outside": 328
+    },
+    "2019": {
+      "input": 67864,
+      "other": 66127,
+      "outside": 303,
+      "accepted": 1434
+    },
+    "2020": {
+      "input": 61281,
+      "other": 60028,
+      "accepted": 1018,
+      "outside": 235
+    },
+    "2021": {
+      "input": 61389,
+      "accepted": 1309,
+      "other": 59844,
+      "outside": 227,
+      "invalid": 9
+    },
+    "2022": {
+      "input": 69887,
+      "other": 68503,
+      "accepted": 1207,
+      "outside": 177
+    },
+    "2023": {
+      "input": 75593,
+      "other": 74071,
+      "accepted": 1231,
+      "outside": 291
+    },
+    "2024": {
+      "input": 69801,
+      "other": 67664,
+      "accepted": 1856,
+      "outside": 281
+    }
+  }
+}
