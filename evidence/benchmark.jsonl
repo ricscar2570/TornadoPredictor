@@ -1,0 +1,4 @@
+{"bytes": 3753960, "cells": 305, "dimension_seconds": 0.927, "observations": 1000000, "peak_rss_kib": 198460, "rows_per_second": 839649, "signal_sum": 504000000, "stations": 100000, "total_seconds": 1.191}
+{"bytes": 33252593, "cells": 305, "dimension_seconds": 0.9331, "observations": 10000000, "peak_rss_kib": 198228, "rows_per_second": 3080894, "signal_sum": 5490000000, "stations": 100000, "total_seconds": 3.2458}
+{"bytes": 33252593, "cells": 305, "dimension_seconds": 0.8345, "observations": 10000000, "peak_rss_kib": 198400, "rows_per_second": 3162519, "signal_sum": 5490000000, "stations": 100000, "total_seconds": 3.162}
+{"bytes": 33252593, "cells": 305, "dimension_seconds": 1.211, "observations": 10000000, "peak_rss_kib": 198404, "rows_per_second": 2807078, "signal_sum": 5490000000, "stations": 100000, "total_seconds": 3.5624}

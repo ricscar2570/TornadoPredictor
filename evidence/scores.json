@@ -1,0 +1,66 @@
+{
+  "train": {
+    "rows": 20016,
+    "positives": 2124,
+    "cells": 278,
+    "monthly": {
+      "average_precision": 0.1714595,
+      "brier": 0.0917568,
+      "roc_auc": 0.657264
+    },
+    "candidate": {
+      "average_precision": 0.2585446,
+      "brier": 0.0866997,
+      "roc_auc": 0.7532483
+    },
+    "score_psi": 0.0
+  },
+  "validation": {
+    "rows": 6672,
+    "positives": 701,
+    "cells": 278,
+    "monthly": {
+      "average_precision": 0.1668208,
+      "brier": 0.0915567,
+      "roc_auc": 0.654951
+    },
+    "candidate": {
+      "average_precision": 0.231954,
+      "brier": 0.0874077,
+      "roc_auc": 0.7339718
+    },
+    "score_psi": 0.0002748
+  },
+  "temporal": {
+    "rows": 6672,
+    "positives": 838,
+    "cells": 278,
+    "monthly": {
+      "average_precision": 0.2119998,
+      "brier": 0.1058733,
+      "roc_auc": 0.6650182
+    },
+    "candidate": {
+      "average_precision": 0.2768465,
+      "brier": 0.1011731,
+      "roc_auc": 0.7367432
+    },
+    "score_psi": 0.0002748
+  },
+  "spatial_future": {
+    "rows": 1344,
+    "positives": 188,
+    "cells": 56,
+    "monthly": {
+      "average_precision": 0.325897,
+      "brier": 0.110924,
+      "roc_auc": 0.7581904
+    },
+    "candidate": {
+      "average_precision": 0.3762478,
+      "brier": 0.1019528,
+      "roc_auc": 0.8049216
+    },
+    "score_psi": 0.0804232
+  }
+}
